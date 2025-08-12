@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Débora Luiza</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particulas"></div>
+
+    <!-- Menu -->
+    <nav class="navegacao" role="navigation" aria-label="Principal">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+        <ul id="menu" class="menu">
+            <li><a href="#inicio" class="menu-link">Início</a></li>
+            <li><a href="#projetos" class="menu-link">Projetos</a></li>
+            <li><a href="#habilidades" class="menu-link">Habilidades</a></li>
+            <li><a href="#contatos" class="menu-link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- Início -->
+    <section id="inicio" class="inicio">
+        <div class="texto">
+            <h1>Olá, eu sou <span>Débora</span></h1>
+            <h3>Analista de Sistemas | Front-End</h3>
+        </div>
+        <div class="foto">
+            <img src="debora.jpg" alt="Foto de perfil de Débora">
+        </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="projeto-card">
+                <a href="https://debasversion.github.io/debasversion.github.io-TS/" target="_blank" class="projeto-link" rel="noopener">
+                    <img src="TS.jpg" alt="Interface da página inicial The Eras Tour" class="projeto-imagem">
+                    <div class="caixa-textos">
+                        <h3 class="info-projetos">Projeto | Clone Site The Eras Tour</h3>
+                        <p class="paragrafo-projetos">Interface da página inicial do site The Eras Tour.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="projeto-card">
+                <a href="https://debasversion.github.io/debasversion.github.io-relogio/" target="_blank" class="projeto-link" rel="noopener">
+                    <img src="relogio.jpg" alt="Relógio Digital" class="projeto-imagem">
+                    <div class="caixa-textos">
+                        <h3 class="info-projetos">Relógio Digital</h3>
+                        <p class="paragrafo-projetos">Relógio com interface simples, codificado pelo horário de Brasília-DF.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="habilidades">
+        <h2>Habilidades</h2>
+        <div class="habilidade">
+            <p>HTML</p>
+            <div class="barra"><div class="progresso" style="width: 80%;"></div></div>
+        </div>
+        <div class="habilidade">
+            <p>CSS</p>
+            <div class="barra"><div class="progresso" style="width: 70%;"></div></div>
+        </div>
+        <div class="habilidade">
+            <p>JavaScript</p>
+            <div class="barra"><div class="progresso" style="width: 50%;"></div></div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato" id="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form class="contatos-formulario" id="formulario" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input type="text" placeholder="Nome" class="campo-form" id="nome" required>
+            </div>
+            <div class="grupo-form">
+                <textarea placeholder="Digite sua Mensagem" class="campo-form" id="mensagem" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="botao-form">Enviar WhatsApp</button>
+        </form>
+    </section>
+
+    <script>
+        // WhatsApp
+        function enviarWhats(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+            const telefone = '5561986543993';
+            const texto = `Olá, meu nome é ${nome}. ${mensagem}`;
+            const msgFormatada = encodeURIComponent(texto);
+            const url = `https://api.whatsapp.com/send?phone=${telefone}&text=${msgFormatada}`;
+            window.open(url, '_blank');
+        }
+
+        // Menu mobile 
+        const toggle = document.querySelector('.menu-toggle');
+        const menu = document.getElementById('menu');
+        toggle.addEventListener('click', () => {
+            const opened = menu.classList.toggle('aberto');
+            toggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
+        });
+        
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('aberto');
+                toggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+</body>
+</html>
